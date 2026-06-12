@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Industrial SCADA</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ÁREA DE LOGIN DO OPERADOR -->
+  <div id="painelLogin" class="painel-login">
+    <h1>⚙️ Sistema SCADA</h1>
+    <p>Indústria 4.0 — Monitoramento em Tempo Real</p>
+
+    <div class="campo-login">
+      <input type="text" id="inputNome" placeholder="Nome do operador" />
+      <button onclick="validarAcesso(document.getElementById('inputNome').value)">
+        Entrar
+      </button>
+    </div>
+
+    <p id="mensagemErro" class="erro"></p>
+  </div>
+
+  <!-- PAINEL PRINCIPAL (oculto até o login) -->
+  <div id="painelPrincipal" class="painel-principal oculto">
+
+    <header>
+      <h2>Bem-vindo, <span id="nomeOperador"></span></h2>
+      <p>Painel de Controle Industrial</p>
+    </header>
+
+    <!-- SELEÇÃO DE MÁQUINAS -->
+    <section class="card">
+      <h3>🏭 Seleção de Máquina</h3>
+      <select id="selectMaquinas" onchange="verificarStatus(this.value)">
+        <option value="">-- Selecione uma máquina --</option>
+        <!-- Preenchido pelo JavaScript via for -->
+      </select>
+      <p id="statusMaquina" class="status-maquina"></p>
+    </section>
+
+    <!-- SENSOR TÉRMICO -->
+    <section class="card">
+      <h3>🌡️ Sensor Térmico</h3>
+      <p>Temperatura atual:</p>
+      <span id="visorTemperatura" class="visor">--°C</span>
+      <p id="labelTemperatura" class="label-temp"></p>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
